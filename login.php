@@ -5,24 +5,31 @@ session_start();
 require_once "includes/db.php";
 require_once "includes/notification.php";
 
-$message = "";
-$message_type = "";
+// Redirect already logged-in users
+if (isset($_SESSION["user_id"])) {
+    header("Location: dashboard.php");
+    exit;
+}
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
     if (empty($email) || empty($password)) {
 
-        $message = "Please enter your email and password.";
-        $message_type = "error";
+        set_notification(
+            "Please enter your email and password.",
+            "error"
+        );
 
     } else {
 
-        $stmt = $pdo->prepare(
-            "SELECT * FROM users WHERE email = :email"
-        );
+        $stmt = $pdo->prepare("
+            SELECT id, full_name, email, password, role
+            FROM users
+            WHERE email = :email
+        ");
 
         $stmt->execute(["email" => $email]);
 
@@ -36,15 +43,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION["user_name"] = $user["full_name"];
             $_SESSION["user_role"] = $user["role"];
 
-            set_notification("Login successful! Welcome back.", "success");
+            set_notification(
+                "Login successful! Welcome back.",
+                "success"
+            );
 
             header("Location: dashboard.php");
             exit;
 
         } else {
 
-            $message = "Invalid email or password.";
-            $message_type = "error";
+            set_notification(
+                "Invalid email or password.",
+                "error"
+            );
         }
     }
 }
@@ -52,42 +64,94 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>User Login</title>
+    <title>Login | Nepalese Food Nutrition Tracker</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+
+<body class="login-page">
 
     <?php display_notification(); ?>
 
-    <?php if ($message !== ""): ?>
-        <?php set_notification($message, $message_type); ?>
-        <?php display_notification(); ?>
-    <?php endif; ?>
+    <main class="login-container">
 
-    <h2>Login to Your Account</h2>
+        <section class="login-card">
 
-    <form method="POST" action="login.php">
+            <div class="login-heading">
 
-        <label>Email:</label><br>
-        <input type="email" name="email" required>
-        <br><br>
+                <div class="login-icon">🥗</div>
 
-        <label>Password:</label><br>
-        <input type="password" name="password" required>
-        <br><br>
+                <p class="login-eyebrow">
+                    NEPALESE FOOD NUTRITION TRACKER
+                </p>
 
-        <button type="submit">Login</button>
+                <h1>Welcome Back!</h1>
 
-    </form>
+                <p>
+                    Login to continue tracking your nutrition.
+                </p>
 
-    <p>Don't have an account?
-        <a href="signup.php">Register here</a>
-    </p>
+            </div>
+
+            <form method="POST" action="login.php" class="login-form">
+
+                <div class="login-field">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="login-field">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login to Your Account
+                </button>
+
+            </form>
+
+            <div class="login-register">
+
+                <p>
+                    Don't have an account?
+                    <a href="signup.php">Register here</a>
+                </p>
+
+            </div>
+
+        </section>
+
+        <p class="login-footer">
+            © <?php echo date("Y"); ?> Nepalese Food Nutrition Tracker
+        </p>
+
+    </main>
 
 </body>
 </html>

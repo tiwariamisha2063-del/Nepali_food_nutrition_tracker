@@ -5,6 +5,12 @@ session_start();
 require_once "includes/db.php";
 require_once "includes/notification.php";
 
+// Redirect already logged-in users
+if (isset($_SESSION["user_id"])) {
+    header("Location: dashboard.php");
+    exit;
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $full_name = trim($_POST["full_name"] ?? "");
@@ -21,7 +27,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } elseif (strlen($password) < 8) {
 
-        set_notification("Password must be at least 8 characters long.", "error");
+        set_notification(
+            "Password must be at least 8 characters long.",
+            "error"
+        );
 
     } else {
 
@@ -29,10 +38,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         try {
 
-            $stmt = $pdo->prepare(
-                "INSERT INTO users (full_name, email, password)
-                 VALUES (:full_name, :email, :password)"
-            );
+            $stmt = $pdo->prepare("
+                INSERT INTO users (full_name, email, password)
+                VALUES (:full_name, :email, :password)
+            ");
 
             $stmt->execute([
                 "full_name" => $full_name,
@@ -51,9 +60,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         } catch (PDOException $e) {
 
             if ($e->getCode() === "23000") {
-                set_notification("This email is already registered.", "error");
+                set_notification(
+                    "This email is already registered.",
+                    "error"
+                );
             } else {
-                set_notification("Something went wrong. Please try again.", "error");
+                set_notification(
+                    "Something went wrong. Please try again.",
+                    "error"
+                );
             }
         }
     }
@@ -69,43 +84,106 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Registration</title>
+
+    <title>Register | Nepalese Food Nutrition Tracker</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="login-page">
 
     <?php display_notification(); ?>
 
-    <h2>Create an Account</h2>
+    <main class="login-container">
 
-    <form method="POST" action="signup.php">
+        <section class="login-card">
 
-        <label>Full Name:</label><br>
-        <input type="text" name="full_name" required>
-        <br><br>
+            <div class="login-heading">
 
-        <label>Email:</label><br>
-        <input type="email" name="email" required>
-        <br><br>
+                <div class="login-icon">🥗</div>
 
-        <label>Password:</label><br>
-        <input type="password" name="password" required>
-        <br><br>
+                <p class="login-eyebrow">
+                    NEPALESE FOOD NUTRITION TRACKER
+                </p>
 
-        <button type="submit">Register</button>
+                <h1>Create an Account</h1>
 
-    </form>
+                <p>
+                    Join us and start tracking your nutrition.
+                </p>
 
-    <script>
-        setTimeout(function () {
-            const notification = document.getElementById("notification");
+            </div>
 
-            if (notification) {
-                notification.remove();
-            }
-        }, 4000);
-    </script>
+            <form method="POST" action="signup.php" class="login-form">
+
+                <div class="login-field">
+
+                    <label for="full_name">Full Name</label>
+
+                    <input
+                        type="text"
+                        name="full_name"
+                        id="full_name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+                <div class="login-field">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="login-field">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        placeholder="Create a password (minimum 8 characters)"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="login-register">
+
+                <p>
+                    Already have an account?
+                    <a href="login.php">Login here</a>
+                </p>
+
+            </div>
+
+        </section>
+
+        <p class="login-footer">
+            © <?php echo date("Y"); ?> Nepalese Food Nutrition Tracker
+        </p>
+
+    </main>
 
 </body>
 </html>

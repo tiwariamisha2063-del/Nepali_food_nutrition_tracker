@@ -10,7 +10,7 @@ function set_notification($message, $type = "success") {
 }
 
 // Display and remove the notification
-function display_notification() {
+function display_notification($duration = 3000) {
 
     if (isset($_SESSION["notification"])) {
 
@@ -40,7 +40,7 @@ function display_notification() {
                 if (notification) {
                     notification.remove();
                 }
-            }, 8000);
+            }, <?php echo (int) $duration; ?>);
         </script>
 
         <?php

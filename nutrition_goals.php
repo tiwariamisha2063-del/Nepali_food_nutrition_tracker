@@ -84,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <body class="calculator-page">
 
-<?php display_notification(); ?>
+<?php display_notification(8000); ?>
 
 <main class="calculator-container">
 
