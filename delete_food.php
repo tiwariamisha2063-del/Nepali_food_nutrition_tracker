@@ -10,38 +10,80 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
-// Get the food ID from the URL
+if (!isset($_SESSION["user_role"]) || $_SESSION["user_role"] !== "admin") {
+    set_notification("Access denied. Only administrators can manage food items.", "error");
+    header("Location: dashboard.php");
+    exit;
+}
+
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 
 if (!$id || $id < 1) {
     die("Invalid food ID.");
 }
 
-// Find the food record
 $stmt = $pdo->prepare("SELECT * FROM foods WHERE id = :id");
 $stmt->execute(["id" => $id]);
-
 $food = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$food) {
     die("Food not found.");
 }
 
-// Delete the food after confirmation
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $stmt = $pdo->prepare(
-        "DELETE FROM foods WHERE id = :id"
-    );
+    try {
 
-    $stmt->execute(["id" => $id]);
+        // Protect existing diary records
+        $stmt = $pdo->prepare(
+            "SELECT COUNT(*) FROM food_logs WHERE food_id = :id"
+        );
+        $stmt->execute(["id" => $id]);
 
-    // Show success notification
-    set_notification("Food deleted successfully!", "success");
+        if ((int) $stmt->fetchColumn() > 0) {
+            set_notification(
+                "This food cannot be deleted because it is used in food diary records.",
+                "error"
+            );
 
-    // Redirect to food list
-    header("Location: food.php");
-    exit;
+            header("Location: food.php");
+            exit;
+        }
+
+        $pdo->beginTransaction();
+
+        // Remove associated serving options first
+        $stmt = $pdo->prepare(
+            "DELETE FROM food_servings WHERE food_id = :id"
+        );
+        $stmt->execute(["id" => $id]);
+
+        // Delete the food
+        $stmt = $pdo->prepare(
+            "DELETE FROM foods WHERE id = :id"
+        );
+        $stmt->execute(["id" => $id]);
+
+        $pdo->commit();
+
+        set_notification("Food deleted successfully!", "success");
+        header("Location: food.php");
+        exit;
+
+    } catch (PDOException $e) {
+
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+
+        set_notification(
+            "Unable to delete this food. It may be connected to other records.",
+            "error"
+        );
+
+        header("Location: food.php");
+        exit;
+    }
 }
 ?>
 
@@ -53,34 +95,76 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <title>Delete Food - Nepalese Food Nutrition Tracker</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
 
-    <h1>Nepalese Food Nutrition Tracker</h1>
-    <h2>Delete Food</h2>
+<body class="delete-food-page">
 
-    <p>Are you sure you want to delete this food?</p>
+<?php display_notification(); ?>
 
-    <p>
-        <strong>Food Name:</strong>
-        <?= htmlspecialchars($food['food_name']) ?>
-    </p>
+<div class="delete-food-container">
 
-    <p>
-        <strong>Serving Size:</strong>
-        <?= htmlspecialchars($food['serving_size']) ?>
-    </p>
+    <header class="delete-food-header">
+        <div>
+            <p class="delete-food-label">FOOD MANAGEMENT</p>
+            <h1>Nepalese Food Nutrition Tracker</h1>
+        </div>
 
-    <form method="POST"
-          action="delete_food.php?id=<?= (int) $id ?>"
-          onsubmit="return confirm('Are you sure you want to delete this food?');">
+        <a href="food.php" class="delete-food-back">Back to Food List</a>
+    </header>
 
-        <button type="submit">Yes, Delete Food</button>
+    <main class="delete-food-main">
 
-    </form>
+        <div class="delete-food-card">
 
-    <p>
-        <a href="food.php">Cancel and Return to Food List</a>
-    </p>
+            <div class="delete-food-icon">!</div>
+
+            <h2>Delete Food Item?</h2>
+
+            <p class="delete-food-description">
+                Are you sure you want to delete this food?
+                This action cannot be undone.
+            </p>
+
+            <div class="delete-food-details">
+
+                <p>
+                    <strong>Food Name:</strong>
+                    <?= htmlspecialchars($food["food_name"]) ?>
+                </p>
+
+                <p>
+                    <strong>Serving Size:</strong>
+                    <?= htmlspecialchars($food["serving_size"]) ?>
+                </p>
+
+            </div>
+
+            <form method="POST"
+                  action="delete_food.php?id=<?= (int) $id ?>"
+                  onsubmit="return confirm('Are you sure you want to delete this food?');">
+
+                <div class="delete-food-actions">
+
+                    <a href="food.php" class="delete-food-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="delete-food-submit">
+                        Yes, Delete Food
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <footer class="delete-food-footer">
+        Nepalese Food Nutrition Tracker
+    </footer>
+
+</div>
 
 </body>
 </html>

@@ -11,6 +11,18 @@ if (!isset($_SESSION["user_id"])) {
     exit;
 }
 
+// Allow only administrators
+if (!isset($_SESSION["user_role"]) || $_SESSION["user_role"] !== "admin") {
+
+    set_notification(
+        "Access denied. Only administrators can manage food items.",
+        "error"
+    );
+
+    header("Location: dashboard.php");
+    exit;
+}
+
 $message = "";
 $message_type = "";
 
@@ -56,6 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } else {
 
         try {
+
             $sql = "INSERT INTO foods
                     (food_name, category, calories, protein, carbohydrates, fat, serving_size)
                     VALUES
@@ -73,14 +86,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 "serving_size" => $serving_size
             ]);
 
-            // Show success notification
             set_notification("Food added successfully!", "success");
 
-            // Redirect to prevent duplicate insertion
             header("Location: add_food.php");
             exit;
 
         } catch (PDOException $e) {
+
             $message = "Unable to add food. Please try again.";
             $message_type = "error";
         }
@@ -97,75 +109,189 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Add Food - Nepalese Food Nutrition Tracker</title>
+    <title>Add Food | Nepalese Food Nutrition Tracker</title>
 
     <link rel="stylesheet" href="css/style.css">
-
-    
 </head>
 
-<body>
+<body class="add-food-page">
 
     <?php display_notification(); ?>
 
-    <h1>Nepalese Food Nutrition Tracker</h1>
-    <h2>Add New Food</h2>
+    <main class="add-food-container">
 
-    <form method="POST" action="add_food.php">
+        <header class="add-food-header">
 
-        <label for="food_name">Food Name:</label><br>
-        <input type="text" id="food_name" name="food_name" required>
-        <br><br>
+            <div>
+                <p class="add-food-label">
+                    NEPALESE FOOD NUTRITION TRACKER
+                </p>
 
-        <label for="category">Category:</label><br>
-        <input type="text" id="category" name="category">
-        <br><br>
+                <h1>Add New Food</h1>
 
-        <label for="calories">Calories (kcal):</label><br>
-        <input type="number" id="calories" name="calories" min="0" step="0.01" required>
-        <br><br>
+                <p>
+                    Add a food item and its nutritional information to the database.
+                </p>
+            </div>
 
-        <label for="protein">Protein (g):</label><br>
-        <input type="number" id="protein" name="protein"
-               min="0" step="0.01" value="0" class="nutrition-input">
-        <br><br>
+            <a href="food.php" class="add-food-back-link">
+                ← Back to Food List
+            </a>
 
-        <label for="carbohydrates">Carbohydrates (g):</label><br>
-        <input type="number" id="carbohydrates" name="carbohydrates"
-               min="0" step="0.01" value="0" class="nutrition-input">
-        <br><br>
+        </header>
 
-        <label for="fat">Fat (g):</label><br>
-        <input type="number" id="fat" name="fat"
-               min="0" step="0.01" value="0" class="nutrition-input">
-        <br><br>
+        <section class="add-food-card">
 
-        <label for="serving_size">Serving Size:</label><br>
+            <div class="add-food-card-heading">
+                <h2>Food Information</h2>
 
-        <div class="serving-input-wrapper">
-            <input
-                type="text"
-                id="serving_size"
-                name="serving_size"
-                required
-            >
+                <p>
+                    Enter nutritional values per the specified serving size.
+                </p>
+            </div>
 
-            <span class="serving-hint">
-                Example: 1 small bowl, 100 grams, 1 cup
-            </span>
-        </div>
+            <form method="POST" action="add_food.php" class="add-food-form">
 
-        <br><br>
+                <div class="add-food-field">
+                    <label for="food_name">Food Name <span>*</span></label>
 
-        <button type="submit">Add Food</button>
+                    <input
+                        type="text"
+                        id="food_name"
+                        name="food_name"
+                        placeholder="Enter food name"
+                        required
+                    >
+                </div>
 
-    </form>
+                <div class="add-food-field">
+                    <label for="category">Category</label>
 
-    <p><a href="food.php">Back to Food List</a></p>
+                    <input
+                        type="text"
+                        id="category"
+                        name="category"
+                        placeholder="Example: Fruits, Grains, Vegetables"
+                    >
+                </div>
+
+                <div class="add-food-divider"></div>
+
+                <div class="add-food-section-heading">
+                    <h3>Nutritional Information</h3>
+                    <p>Enter the nutrition values for this food.</p>
+                </div>
+
+                <div class="add-food-nutrition-grid">
+
+                    <div class="add-food-field">
+                        <label for="calories">Calories (kcal) <span>*</span></label>
+
+                        <input
+                            type="number"
+                            id="calories"
+                            name="calories"
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                            required
+                        >
+                    </div>
+
+                    <div class="add-food-field">
+                        <label for="protein">Protein (g)</label>
+
+                        <input
+                            type="number"
+                            id="protein"
+                            name="protein"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                            class="nutrition-input"
+                        >
+                    </div>
+
+                    <div class="add-food-field">
+                        <label for="carbohydrates">Carbohydrates (g)</label>
+
+                        <input
+                            type="number"
+                            id="carbohydrates"
+                            name="carbohydrates"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                            class="nutrition-input"
+                        >
+                    </div>
+
+                    <div class="add-food-field">
+                        <label for="fat">Fat (g)</label>
+
+                        <input
+                            type="number"
+                            id="fat"
+                            name="fat"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                            class="nutrition-input"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="add-food-divider"></div>
+
+                <div class="add-food-field">
+                    <label for="serving_size">Serving Size <span>*</span></label>
+
+                    <div class="serving-input-wrapper">
+                        <input
+                            type="text"
+                            id="serving_size"
+                            name="serving_size"
+                            placeholder="Enter serving size"
+                            required
+                        >
+
+                        <span class="serving-hint">
+                            Example: 100 grams, 1 cup, 1 small bowl
+                        </span>
+                    </div>
+                </div>
+
+                <p class="add-food-note">
+                    * Required fields. Please ensure nutritional information is accurate.
+                </p>
+
+                <div class="add-food-actions">
+
+                    <a href="food.php" class="add-food-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="add-food-submit">
+                        + Add Food
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="add-food-footer">
+            © <?= date("Y") ?> Nepalese Food Nutrition Tracker
+        </footer>
+
+    </main>
 
     <script>
         // Handle default zero in nutrition fields
@@ -173,14 +299,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         nutritionInputs.forEach(function(input) {
 
-            // Remove zero when the user clicks the field
             input.addEventListener("focus", function() {
                 if (this.value === "0") {
                     this.value = "";
                 }
             });
 
-            // Restore zero if the field is left empty
             input.addEventListener("blur", function() {
                 if (this.value.trim() === "") {
                     this.value = "0";
