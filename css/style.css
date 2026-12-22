@@ -103,3 +103,446 @@ body {
     left: 8px;
   }
 }
+
+
+/*NUTRITION CALCULATOR */
+
+.calculator-page {
+  background: #f5f5eb;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.calculator-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.calculator-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.calculator-eyebrow {
+  color: #62845d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.calculator-heading h1 {
+  color: #244b35;
+  font-size: 36px;
+  margin: 0 0 12px;
+}
+
+.calculator-heading>p:last-child {
+  color: #73796f;
+  font-size: 15px;
+}
+
+.calculator-card,
+.nutrition-results {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(35, 65, 45, 0.07);
+  margin-bottom: 25px;
+}
+
+.calculator-card h2,
+.nutrition-results h2 {
+  color: #244b35;
+  margin: 0 0 8px;
+  font-size: 23px;
+}
+
+.calculator-description {
+  color: #777d73;
+  margin-bottom: 25px;
+}
+
+.calculator-form {
+  display: grid;
+  gap: 20px;
+}
+
+.calculator-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calculator-field label {
+  color: #344c39;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.calculator-field select,
+.calculator-field input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dce3d8;
+  border-radius: 8px;
+  background: #fbfcf8;
+  color: #333;
+  font-size: 15px;
+  outline: none;
+}
+
+.calculator-field select:focus,
+.calculator-field input:focus {
+  border-color: #638b68;
+  box-shadow: 0 0 0 3px rgba(99, 139, 104, 0.12);
+}
+
+.calculator-button {
+  border: none;
+  border-radius: 8px;
+  padding: 14px 20px;
+  background: #315d40;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.calculator-button:hover {
+  background: #244b35;
+}
+
+/* Nutrition results */
+
+.results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.results-heading h2 {
+  margin-bottom: 0;
+}
+
+.results-quantity {
+  background: #edf4e9;
+  color: #315d40;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.food-summary {
+  background: #f7f8f2;
+  padding: 15px 18px;
+  border-radius: 9px;
+  margin-bottom: 22px;
+}
+
+.food-summary p {
+  color: #555f53;
+  margin: 7px 0;
+  font-size: 14px;
+}
+
+.food-summary strong {
+  color: #315d40;
+}
+
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.nutrient-card {
+  background: #f0f5ec;
+  padding: 20px 12px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.nutrient-card span {
+  display: block;
+  color: #526653;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.nutrient-card strong {
+  display: block;
+  color: #244b35;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.nutrient-card small {
+  display: block;
+  color: #7a8377;
+  margin-top: 5px;
+}
+
+.calories-card {
+  background: #e4efdf;
+}
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+  .calculator-page {
+    padding: 25px 14px;
+  }
+
+  .calculator-heading h1 {
+    font-size: 28px;
+  }
+
+  .calculator-card,
+  .nutrition-results {
+    padding: 20px;
+  }
+
+  .nutrition-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* Food Search Results */
+
+.food-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.food-search-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e2e9de;
+  border-radius: 8px;
+  background: #fbfcf8;
+  color: #315d40;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.food-search-option:hover {
+  background: #eaf2e5;
+}
+
+.food-search-option small {
+  color: #7a8377;
+  font-size: 11px;
+}
+
+.food-no-results {
+  padding: 12px;
+  color: #777d73;
+  background: #f7f8f2;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+
+/* FOOD DIARY */
+
+.diary-message {
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: #eaf4e7;
+  color: #315d40;
+}
+
+.diary-error {
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: #fbeaea;
+  color: #a83232;
+}
+
+.diary-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.diary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.diary-table th,
+.diary-table td {
+  padding: 13px;
+  text-align: left;
+  border-bottom: 1px solid #e6ebe2;
+}
+
+.diary-table th {
+  background: #edf4e9;
+  color: #315d40;
+}
+
+.diary-table td {
+  color: #555f53;
+}
+
+/* FOOD DIARY SEARCH */
+
+.food-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 5px;
+}
+
+.food-search-option {
+  padding: 12px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e1e8dc;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #315d40;
+  font-size: 14px;
+  width: 100%;
+}
+
+.food-search-option:hover {
+  background: #edf4e9;
+}
+
+/* Nutrition Data Source */
+.nutrition-source {
+  margin-top: 25px;
+  padding: 16px;
+  background: #f1f6ed;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.nutrition-source p {
+  margin: 0 0 8px;
+  color: #315d40;
+}
+
+.nutrition-source a {
+  color: #287443;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.nutrition-source a:hover {
+  color: #1b4d2c;
+}
+
+/* Food Diary interaction fixes */
+
+[hidden] {
+  display: none !important;
+}
+
+.calculator-field {
+  position: relative;
+}
+
+.food-search-results {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.food-search-option {
+  position: relative;
+  z-index: 21;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.calculator-field input,
+.calculator-field select {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+#manual_grams {
+  cursor: text;
+}
+
+/* Daily Nutrition Goal Progress */
+
+.goal-progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.goal-progress-item {
+  width: 100%;
+}
+
+.goal-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.goal-progress-heading strong {
+  color: #333;
+}
+
+.goal-progress-heading span {
+  color: #555;
+  font-size: 14px;
+}
+
+.goal-progress-track {
+  width: 100%;
+  height: 12px;
+  background-color: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.goal-progress-fill {
+  height: 100%;
+  background-color: #28a745;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.goal-progress-percentage {
+  text-align: right;
+  font-size: 13px;
+  color: #666;
+  margin-top: 7px;
+}

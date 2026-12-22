@@ -5,32 +5,30 @@ session_start();
 require_once "includes/db.php";
 require_once "includes/notification.php";
 
-$message = "";
-$message_type = "";
-
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $full_name = trim($_POST["full_name"]);
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
+    $full_name = trim($_POST["full_name"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
     if (empty($full_name) || empty($email) || empty($password)) {
-        $message = "Please fill in all fields.";
-        $message_type = "error";
+
+        set_notification("Please fill in all fields.", "error");
 
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $message = "Please enter a valid email address.";
-        $message_type = "error";
+
+        set_notification("Please enter a valid email address.", "error");
 
     } elseif (strlen($password) < 8) {
-        $message = "Password must be at least 8 characters long.";
-        $message_type = "error";
+
+        set_notification("Password must be at least 8 characters long.", "error");
 
     } else {
 
         $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
         try {
+
             $stmt = $pdo->prepare(
                 "INSERT INTO users (full_name, email, password)
                  VALUES (:full_name, :email, :password)"
@@ -42,46 +40,37 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 "password" => $hashed_password
             ]);
 
-           set_notification("Registration successful!", "success");
+            set_notification(
+                "Registration successful! Please log in.",
+                "success"
+            );
 
-header("Location: signup.php");
-exit;
-
-            header("Location: signup.php");
+            header("Location: login.php");
             exit;
 
         } catch (PDOException $e) {
-            if ($e->getCode() === "23000") {
-                $message = "This email is already registered.";
-            } else {
-                $message = "Something went wrong. Please try again.";
-            }
 
-            $message_type = "error";
+            if ($e->getCode() === "23000") {
+                set_notification("This email is already registered.", "error");
+            } else {
+                set_notification("Something went wrong. Please try again.", "error");
+            }
         }
     }
-}
 
-// Get successful registration notification
-if (isset($_SESSION["notification"])) {
-    $message = $_SESSION["notification"]["message"];
-    $message_type = $_SESSION["notification"]["type"];
-
-    unset($_SESSION["notification"]);
+    header("Location: signup.php");
+    exit;
 }
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>User Registration</title>
     <link rel="stylesheet" href="css/style.css">
-
-    
-          
 </head>
 
 <body>
@@ -109,7 +98,6 @@ if (isset($_SESSION["notification"])) {
     </form>
 
     <script>
-        // Automatically hide notification after 4 seconds
         setTimeout(function () {
             const notification = document.getElementById("notification");
 
