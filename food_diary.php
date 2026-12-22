@@ -376,7 +376,7 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
                     id="quantity"
                     min="0.1"
                     step="0.1"
-                    value="1"
+                    value="0"
                     required
                 >
 
