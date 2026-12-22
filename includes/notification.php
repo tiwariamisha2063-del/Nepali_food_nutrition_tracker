@@ -40,7 +40,7 @@ function display_notification() {
                 if (notification) {
                     notification.remove();
                 }
-            }, 4000);
+            }, 8000);
         </script>
 
         <?php

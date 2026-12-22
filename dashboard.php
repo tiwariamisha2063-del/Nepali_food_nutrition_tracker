@@ -13,54 +13,117 @@ if (!isset($_SESSION["user_id"])) {
 $user_name = $_SESSION["user_name"];
 $user_role = $_SESSION["user_role"] ?? "user";
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nutrition Tracker Dashboard</title>
+    <title>Dashboard | Nepalese Food Nutrition Tracker</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-  <body>
+<body class="dashboard-page">
 
     <?php display_notification(); ?>
 
-    <h1>Welcome to Nepalese Food Nutrition Tracker</h1>
+    <div class="dashboard-container">
 
-    <h1>Welcome to Nepalese Food Nutrition Tracker</h1>
+        <header class="dashboard-header">
+            <div class="dashboard-brand">
+                <h1>Nepalese Food Nutrition Tracker</h1>
+                <p>Your personal nutrition companion</p>
+            </div>
 
-    <h2>Hello, <?php echo htmlspecialchars($user_name); ?>!</h2>
+            <a href="logout.php" class="dashboard-logout">
+                Logout
+            </a>
+        </header>
 
-    <p>You are successfully logged in.</p>
+        <main class="dashboard-main">
 
-    <h3>Dashboard</h3>
+            <section class="dashboard-welcome">
+                <div>
+                    <p class="dashboard-label">YOUR DASHBOARD</p>
 
-    <?php if ($user_role === "admin"): ?>
+                    <h2>
+                        Welcome, <?php echo htmlspecialchars($user_name, ENT_QUOTES, 'UTF-8'); ?>!
+                    </h2>
 
-        <h3>Admin Dashboard</h3>
+                    <p>
+                        <?php if ($user_role === "admin"): ?>
+                            Manage food information and explore the nutrition tracking system.
+                        <?php else: ?>
+                            Track your daily nutrition and build healthier eating habits.
+                        <?php endif; ?>
+                    </p>
+                </div>
+            </section>
 
-        <p>Welcome, Admin! You can manage food items and review the system.</p>
+            <section class="dashboard-section">
 
-        <a href="food.php">Manage Food Items</a>
+                <h2>
+                    <?php echo ($user_role === "admin") ? "Admin Dashboard" : "Your Nutrition Tools"; ?>
+                </h2>
 
-        <br><br>
+                <p class="dashboard-subtitle">
+                    Choose what you would like to do today.
+                </p>
 
-        <a href="food_diary.php">View Food Diary</a>
+                <div class="dashboard-grid">
 
-    <?php else: ?>
+                    <?php if ($user_role === "admin"): ?>
 
-        <h3>User Dashboard</h3>
+                        <a href="food.php" class="dashboard-card">
+                            <div class="dashboard-card-icon">🍎</div>
+                            <h3>Manage Food Items</h3>
+                            <p>Add, edit, delete, and manage food information.</p>
+                            <span class="dashboard-card-link">Manage Foods →</span>
+                        </a>
 
-        <p>Welcome to your personal nutrition tracker.</p>
+                        <a href="food_diary.php" class="dashboard-card">
+                            <div class="dashboard-card-icon">📖</div>
+                            <h3>Food Diary</h3>
+                            <p>View the food diary and nutrition tracking page.</p>
+                            <span class="dashboard-card-link">View Diary →</span>
+                        </a>
 
-        <a href="food_diary.php">My Food Diary</a>
+                    <?php else: ?>
 
-    <?php endif; ?>
+                        <a href="calculator.php" class="dashboard-card">
+                            <div class="dashboard-card-icon">🧮</div>
+                            <h3>Nutrition Calculator</h3>
+                            <p>Calculate the nutritional value of your meals.</p>
+                            <span class="dashboard-card-link">Calculate Nutrition →</span>
+                        </a>
 
-    <br><br>
+                        <a href="food_diary.php" class="dashboard-card">
+                            <div class="dashboard-card-icon">📖</div>
+                            <h3>My Food Diary</h3>
+                            <p>Record your meals and track daily, weekly, and monthly nutrition.</p>
+                            <span class="dashboard-card-link">Open Food Diary →</span>
+                        </a>
 
-    <a href="logout.php">Logout</a>
+                        <a href="nutrition_goals.php" class="dashboard-card">
+                            <div class="dashboard-card-icon">🎯</div>
+                            <h3>Nutrition Goals</h3>
+                            <p>Set your daily calorie and nutrient targets.</p>
+                            <span class="dashboard-card-link">Manage Goals →</span>
+                        </a>
+
+                    <?php endif; ?>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="dashboard-footer">
+            <p>© <?php echo date("Y"); ?> Nepalese Food Nutrition Tracker</p>
+        </footer>
+
+    </div>
 
 </body>
 </html>

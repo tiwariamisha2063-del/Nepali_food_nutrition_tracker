@@ -61,7 +61,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         ]);
 
         set_notification(
-            "Your daily nutrition goals have been saved successfully!",
+            "Your nutrition goals have been saved to your account! You can view your progress in your Food Diary.",
             "success"
         );
 
@@ -69,17 +69,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 }
-
-
-// Fetch existing goals
-$stmt = $pdo->prepare("
-    SELECT *
-    FROM user_nutrition_goals
-    WHERE user_id = ?
-");
-
-$stmt->execute([$user_id]);
-$goals = $stmt->fetch(PDO::FETCH_ASSOC);
 
 ?>
 
@@ -113,10 +102,19 @@ $goals = $stmt->fetch(PDO::FETCH_ASSOC);
             Enter the amount of nutrition you want to target each day.
         </p>
 
+        <div class="calculator-description">
+            <strong>Where are your goals saved?</strong>
+            <p>
+                Your nutrition goals are saved securely in your account.
+                You can view your daily progress in the Food Diary, where
+                your consumed calories, protein, carbohydrates, and fat
+                are compared with your saved goals.
+            </p>
+        </div>
+
         <form method="POST" class="calculator-form">
 
             <div class="calculator-field">
-
                 <label for="calories_goal">
                     Daily Calories Goal (kcal)
                 </label>
@@ -127,15 +125,12 @@ $goals = $stmt->fetch(PDO::FETCH_ASSOC);
                     id="calories_goal"
                     min="0.1"
                     step="0.1"
-                    value="<?php echo htmlspecialchars($goals["calories_goal"] ?? ""); ?>"
                     placeholder="Example: 2000"
                     required
                 >
-
             </div>
 
             <div class="calculator-field">
-
                 <label for="protein_goal">
                     Daily Protein Goal (g)
                 </label>
@@ -146,15 +141,12 @@ $goals = $stmt->fetch(PDO::FETCH_ASSOC);
                     id="protein_goal"
                     min="0.1"
                     step="0.1"
-                    value="<?php echo htmlspecialchars($goals["protein_goal"] ?? ""); ?>"
                     placeholder="Example: 60"
                     required
                 >
-
             </div>
 
             <div class="calculator-field">
-
                 <label for="carbohydrates_goal">
                     Daily Carbohydrates Goal (g)
                 </label>
@@ -165,15 +157,12 @@ $goals = $stmt->fetch(PDO::FETCH_ASSOC);
                     id="carbohydrates_goal"
                     min="0.1"
                     step="0.1"
-                    value="<?php echo htmlspecialchars($goals["carbohydrates_goal"] ?? ""); ?>"
                     placeholder="Example: 250"
                     required
                 >
-
             </div>
 
             <div class="calculator-field">
-
                 <label for="fat_goal">
                     Daily Fat Goal (g)
                 </label>
@@ -184,11 +173,9 @@ $goals = $stmt->fetch(PDO::FETCH_ASSOC);
                     id="fat_goal"
                     min="0.1"
                     step="0.1"
-                    value="<?php echo htmlspecialchars($goals["fat_goal"] ?? ""); ?>"
                     placeholder="Example: 65"
                     required
                 >
-
             </div>
 
             <button type="submit" class="calculator-button">
@@ -200,7 +187,7 @@ $goals = $stmt->fetch(PDO::FETCH_ASSOC);
     </section>
 
     <p style="text-align:center;">
-        <a href="food_diary.php">Back to Food Diary</a>
+        <a href="food_diary.php">View My Food Diary</a>
     </p>
 
 </main>
