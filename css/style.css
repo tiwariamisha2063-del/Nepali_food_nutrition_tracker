@@ -2,7 +2,6 @@ body {
   font-family: Arial, sans-serif;
 }
 
-/* Notification design */
 .notification {
   position: fixed;
   top: 20px;
@@ -18,17 +17,14 @@ body {
   animation: slideIn 0.4s ease;
 }
 
-/* Success notification */
 .success {
   background-color: #28a745;
 }
 
-/* Error notification */
 .error {
   background-color: #dc3545;
 }
 
-/* Close button */
 .close-btn {
   float: right;
   margin-left: 15px;
@@ -36,7 +32,6 @@ body {
   font-weight: bold;
 }
 
-/* Notification animation */
 @keyframes slideIn {
   from {
     transform: translate(-50%, -20px);
@@ -49,8 +44,9 @@ body {
   }
 }
 
-
-/* SERVING SIZE MOVING PLACEHOLDER */
+/* ==============================
+   SERVING INPUT
+============================== */
 
 .serving-input-wrapper {
   position: relative;
@@ -104,18 +100,21 @@ body {
   }
 }
 
-
-/*NUTRITION CALCULATOR */
+/* ==============================
+   NUTRITION CALCULATOR
+============================== */
 
 .calculator-page {
   background: #f5f5eb;
   min-height: 100vh;
-  padding: 40px 20px;
+  padding: 0 20px 40px;
 }
 
 .calculator-container {
-  max-width: 900px;
+  width: 92%;
+  max-width: 1400px;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .calculator-heading {
@@ -149,6 +148,8 @@ body {
   border-radius: 16px;
   box-shadow: 0 5px 25px rgba(35, 65, 45, 0.07);
   margin-bottom: 25px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .calculator-card h2,
@@ -172,17 +173,22 @@ body {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .calculator-field label {
   color: #344c39;
   font-weight: 600;
   font-size: 14px;
+  text-align: left;
 }
 
 .calculator-field select,
 .calculator-field input {
   width: 100%;
+  box-sizing: border-box;
   padding: 13px 14px;
   border: 1px solid #dce3d8;
   border-radius: 8px;
@@ -190,6 +196,9 @@ body {
   color: #333;
   font-size: 15px;
   outline: none;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
 }
 
 .calculator-field select:focus,
@@ -214,7 +223,9 @@ body {
   background: #244b35;
 }
 
-/* Nutrition results */
+/* ==============================
+   NUTRITION RESULTS
+============================== */
 
 .results-heading {
   display: flex;
@@ -222,6 +233,7 @@ body {
   justify-content: space-between;
   gap: 15px;
   margin-bottom: 20px;
+  text-align: left;
 }
 
 .results-heading h2 {
@@ -242,12 +254,14 @@ body {
   padding: 15px 18px;
   border-radius: 9px;
   margin-bottom: 22px;
+  text-align: left;
 }
 
 .food-summary p {
   color: #555f53;
   margin: 7px 0;
   font-size: 14px;
+  text-align: left;
 }
 
 .food-summary strong {
@@ -256,15 +270,21 @@ body {
 
 .nutrition-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 15px;
+  width: 100%;
 }
 
 .nutrient-card {
   background: #f0f5ec;
   padding: 20px 12px;
   border-radius: 12px;
-  text-align: center;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .nutrient-card span {
@@ -272,6 +292,7 @@ body {
   color: #526653;
   font-size: 13px;
   margin-bottom: 12px;
+  text-align: left;
 }
 
 .nutrient-card strong {
@@ -279,73 +300,65 @@ body {
   color: #244b35;
   font-size: 25px;
   overflow-wrap: anywhere;
+  text-align: left;
 }
 
 .nutrient-card small {
   display: block;
   color: #7a8377;
   margin-top: 5px;
+  text-align: left;
 }
 
 .calories-card {
   background: #e4efdf;
 }
 
-/* Responsive layout */
-
-@media (max-width: 650px) {
-  .calculator-page {
-    padding: 25px 14px;
-  }
-
-  .calculator-heading h1 {
-    font-size: 28px;
-  }
-
-  .calculator-card,
-  .nutrition-results {
-    padding: 20px;
-  }
-
-  .nutrition-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.nutrition-source {
+  text-align: left;
+  margin-top: 20px;
 }
 
-
-/* Food Search Results */
+.nutrition-source p,
+.nutrition-source a {
+  text-align: left;
+}
 
 .food-search-results {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-top: 8px;
+  gap: 5px;
+  margin-top: 5px;
   max-height: 230px;
   overflow-y: auto;
+  position: relative;
+  z-index: 20;
+  width: 100%;
 }
 
 .food-search-option {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+  display: block;
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #e2e9de;
+  padding: 12px;
+  border: 1px solid #e1e8dc;
   border-radius: 8px;
-  background: #fbfcf8;
+  background: #ffffff;
   color: #315d40;
   text-align: left;
   font-size: 14px;
   cursor: pointer;
+  position: relative;
+  z-index: 21;
+  pointer-events: auto;
   transition: background 0.2s ease;
 }
 
 .food-search-option:hover {
-  background: #eaf2e5;
+  background: #edf4e9;
 }
 
 .food-search-option small {
+  display: block;
   color: #7a8377;
   font-size: 11px;
 }
@@ -358,23 +371,24 @@ body {
   font-size: 14px;
 }
 
-
-/* FOOD DIARY */
-
-.diary-message {
-  padding: 14px;
-  margin-bottom: 20px;
+.suggest-food-link {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 10px 18px;
+  background-color: #c0392b;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
   border-radius: 8px;
-  background: #eaf4e7;
-  color: #315d40;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.diary-error {
-  padding: 14px;
-  margin-bottom: 20px;
-  border-radius: 8px;
-  background: #fbeaea;
-  color: #a83232;
+.suggest-food-link:hover {
+  background-color: #962d22;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .diary-table-wrapper {
@@ -405,98 +419,25 @@ body {
   color: #555f53;
 }
 
-/* FOOD DIARY SEARCH */
-
-.food-search-results {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  max-height: 200px;
-  overflow-y: auto;
-  margin-top: 5px;
-}
-
-.food-search-option {
-  padding: 12px;
-  text-align: left;
-  background: #ffffff;
-  border: 1px solid #e1e8dc;
-  border-radius: 6px;
-  cursor: pointer;
-  color: #315d40;
-  font-size: 14px;
-  width: 100%;
-}
-
-.food-search-option:hover {
-  background: #edf4e9;
-}
-
-/* Nutrition Data Source */
-.nutrition-source {
-  margin-top: 25px;
-  padding: 16px;
-  background: #f1f6ed;
+.diary-message {
+  padding: 14px;
+  margin-bottom: 20px;
   border-radius: 8px;
-  font-size: 14px;
-}
-
-.nutrition-source p {
-  margin: 0 0 8px;
+  background: #eaf4e7;
   color: #315d40;
 }
 
-.nutrition-source a {
-  color: #287443;
-  font-weight: 600;
-  text-decoration: underline;
+.diary-error {
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: #fbeaea;
+  color: #a83232;
 }
 
-.nutrition-source a:hover {
-  color: #1b4d2c;
-}
-
-/* Food Diary interaction fixes */
-
-[hidden] {
-  display: none !important;
-}
-
-.calculator-field {
-  position: relative;
-}
-
-.food-search-results {
-  position: relative;
-  z-index: 20;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  max-height: 230px;
-  overflow-y: auto;
-}
-
-.food-search-option {
-  position: relative;
-  z-index: 21;
-  display: block;
-  width: 100%;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.calculator-field input,
-.calculator-field select {
-  position: relative;
-  z-index: 2;
-  pointer-events: auto;
-}
-
-#manual_grams {
-  cursor: text;
-}
-
-/* Daily Nutrition Goal Progress */
+/* ==============================
+   DAILY NUTRITION GOALS
+============================== */
 
 .goal-progress-container {
   display: flex;
@@ -546,7 +487,6 @@ body {
   color: #666;
   margin-top: 7px;
 }
-
 
 /* ==============================
    DASHBOARD
@@ -700,34 +640,8 @@ body {
   font-size: 13px;
 }
 
-/* Dashboard responsive design */
-
-@media (max-width: 600px) {
-
-  .dashboard-header {
-    align-items: flex-start;
-  }
-
-  .dashboard-brand h1 {
-    font-size: 19px;
-  }
-
-  .dashboard-welcome {
-    padding: 25px;
-  }
-
-  .dashboard-welcome h2 {
-    font-size: 24px;
-  }
-
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-  }
-
-}
-
 /* ==============================
-   LOGIN PAGE
+   LOGIN AND SIGNUP
 ============================== */
 
 .login-page {
@@ -863,294 +777,9 @@ body {
   margin-top: 25px;
 }
 
-/* Mobile login layout */
-
-@media (max-width: 480px) {
-
-  .login-card {
-    padding: 28px 22px;
-  }
-
-  .login-heading h1 {
-    font-size: 24px;
-  }
-
-}
-
-
 /* ==============================
-   FOOD MANAGEMENT PAGE
+   FOOD MANAGEMENT
 ============================== */
-
-.food-management-page {
-  min-height: 100vh;
-  margin: 0;
-  background-color: #f5f7ef;
-}
-
-.food-management-container {
-  width: 92%;
-  max-width: 1400px;
-  margin: auto;
-}
-
-.food-management-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 30px 0;
-  border-bottom: 1px solid #dce5d7;
-}
-
-.food-management-label {
-  color: #438653;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-}
-
-.food-management-header h1 {
-  color: #245c38;
-  font-size: 28px;
-  margin: 8px 0;
-}
-
-.food-management-header p:last-child {
-  color: #68776b;
-  font-size: 14px;
-  margin-bottom: 0;
-}
-
-.food-back-link {
-  color: #32804a;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.food-back-link:hover {
-  text-decoration: underline;
-}
-
-.food-management-content {
-  background-color: #ffffff;
-  padding: 30px;
-  margin: 35px 0;
-  border-radius: 12px;
-  border: 1px solid #e2e9df;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
-}
-
-.food-management-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 25px;
-}
-
-.food-management-top h2 {
-  color: #245c38;
-  font-size: 23px;
-  margin: 0 0 8px;
-}
-
-.food-management-top p {
-  color: #68776b;
-  font-size: 14px;
-  margin: 0;
-}
-
-.food-add-button {
-  background-color: #32804a;
-  color: white;
-  text-decoration: none;
-  padding: 12px 18px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: bold;
-  white-space: nowrap;
-  transition: background-color 0.3s;
-}
-
-.food-add-button:hover {
-  background-color: #245c38;
-}
-
-.food-search-form {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 25px;
-}
-
-.food-search-form input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid #d5ded3;
-  border-radius: 6px;
-  font-size: 14px;
-  outline: none;
-}
-
-.food-search-form input:focus {
-  border-color: #438653;
-  box-shadow: 0 0 0 3px rgba(67, 134, 83, 0.12);
-}
-
-.food-search-form button {
-  padding: 12px 22px;
-  background-color: #32804a;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.food-search-form button:hover {
-  background-color: #245c38;
-}
-
-.food-clear-search {
-  display: flex;
-  align-items: center;
-  color: #68776b;
-  text-decoration: none;
-  font-size: 14px;
-  padding: 0 8px;
-}
-
-.food-clear-search:hover {
-  color: #245c38;
-  text-decoration: underline;
-}
-
-.food-list-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 15px;
-  color: #68776b;
-  font-size: 13px;
-}
-
-.food-list-info p {
-  margin: 0;
-}
-
-.food-list-info span {
-  color: #245c38;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-.food-table-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  border: 1px solid #e2e9df;
-  border-radius: 8px;
-}
-
-.food-management-table {
-  width: 100%;
-  min-width: 950px;
-  border-collapse: collapse;
-  text-align: left;
-}
-
-.food-management-table th {
-  background-color: #edf4e9;
-  color: #245c38;
-  padding: 15px 12px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.food-management-table td {
-  padding: 14px 12px;
-  border-top: 1px solid #edf0eb;
-  color: #4c584e;
-  font-size: 13px;
-}
-
-.food-management-table tbody tr:hover {
-  background-color: #f8faf6;
-}
-
-.food-name-cell {
-  color: #245c38 !important;
-  font-weight: 600;
-}
-
-.food-action-cell {
-  white-space: nowrap;
-}
-
-.food-edit-link,
-.food-delete-link {
-  text-decoration: none;
-  font-weight: bold;
-  margin-right: 10px;
-}
-
-.food-edit-link {
-  color: #32804a;
-}
-
-.food-delete-link {
-  color: #dc3545;
-}
-
-.food-edit-link:hover,
-.food-delete-link:hover {
-  text-decoration: underline;
-}
-
-.food-no-results {
-  text-align: center;
-  padding: 35px !important;
-  color: #7a857b !important;
-}
-
-.food-management-footer {
-  text-align: center;
-  padding: 20px 0;
-  border-top: 1px solid #dce5d7;
-  color: #7a857b;
-  font-size: 13px;
-}
-
-@media (max-width: 650px) {
-
-  .food-management-header,
-  .food-management-top {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .food-management-content {
-    padding: 20px 15px;
-  }
-
-  .food-search-form {
-    flex-wrap: wrap;
-  }
-
-  .food-search-form input {
-    flex-basis: 100%;
-  }
-
-  .food-list-info {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-}
-
-/* FOOD MANAGEMENT PAGE */
 
 .food-management-page {
   background-color: #f5f7ef;
@@ -1295,6 +924,7 @@ body {
   text-decoration: none;
   font-size: 13px;
   white-space: nowrap;
+  padding: 0 8px;
 }
 
 .food-clear-search:hover {
@@ -1406,7 +1036,7 @@ body {
 }
 
 .food-no-results {
-  text-align: center !important;
+  text-align: center;
   padding: 35px !important;
   color: #7a857b !important;
 }
@@ -1419,43 +1049,9 @@ body {
   font-size: 13px;
 }
 
-/* RESPONSIVE FOOD MANAGEMENT */
-
-@media (max-width: 650px) {
-
-  .food-management-header,
-  .food-management-top {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .food-management-brand h1 {
-    font-size: 25px;
-  }
-
-  .food-management-content {
-    padding: 20px 15px;
-  }
-
-  .food-search-form {
-    flex-wrap: wrap;
-  }
-
-  .food-search-form input {
-    flex-basis: 100%;
-  }
-
-  .food-search-form button {
-    flex: 1;
-  }
-
-  .food-list-info {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-}
-
-/* ADD FOOD PAGE */
+/* ==============================
+   ADD FOOD
+============================== */
 
 .add-food-page {
   background-color: #f5f7ef;
@@ -1600,21 +1196,6 @@ body {
   gap: 20px;
 }
 
-.serving-input-wrapper {
-  position: relative;
-}
-
-.serving-hint {
-  display: block;
-  color: #8a968b;
-  font-size: 12px;
-  margin-top: 8px;
-}
-
-.serving-input-wrapper.has-value .serving-hint {
-  display: none;
-}
-
 .add-food-note {
   color: #7a857b;
   font-size: 12px;
@@ -1652,7 +1233,6 @@ body {
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.3s;
 }
 
 .add-food-submit:hover {
@@ -1667,39 +1247,10 @@ body {
   font-size: 13px;
 }
 
-/* RESPONSIVE ADD FOOD PAGE */
+/* ==============================
+   EDIT AND DELETE FOOD
+============================== */
 
-@media (max-width: 600px) {
-
-  .add-food-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .add-food-header h1 {
-    font-size: 25px;
-  }
-
-  .add-food-card {
-    padding: 22px 18px;
-  }
-
-  .add-food-nutrition-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .add-food-actions {
-    flex-direction: column-reverse;
-    align-items: stretch;
-  }
-
-  .add-food-cancel,
-  .add-food-submit {
-    text-align: center;
-  }
-}
-
-/* EDIT FOOD PAGE */
 .edit-food-page,
 .delete-food-page {
   background-color: #f5f7ef;
@@ -1762,7 +1313,7 @@ body {
   padding: 35px;
   border-radius: 12px;
   border: 1px solid #e2e9df;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, .05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .edit-food-heading {
@@ -1813,7 +1364,7 @@ body {
 
 .edit-food-field input:focus {
   border-color: #438653;
-  box-shadow: 0 0 0 3px rgba(67, 134, 83, .1);
+  box-shadow: 0 0 0 3px rgba(67, 134, 83, 0.1);
 }
 
 .edit-food-divider {
@@ -1874,7 +1425,8 @@ body {
   font-size: 14px;
 }
 
-/* DELETE FOOD PAGE */
+/* DELETE FOOD */
+
 .delete-food-card {
   background: white;
   max-width: 550px;
@@ -1883,7 +1435,7 @@ body {
   text-align: center;
   border-radius: 12px;
   border: 1px solid #e2e9df;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, .05);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .delete-food-icon {
@@ -1945,7 +1497,384 @@ body {
   font-size: 13px;
 }
 
-@media (max-width: 600px) {
+/* ==============================
+   SUGGEST FOOD
+============================== */
+
+.suggest-food-page {
+  background: #f5f7ef;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.suggest-food-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.suggest-food-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 0;
+  border-bottom: 1px solid #dce5d7;
+}
+
+.suggest-food-header h1 {
+  color: #245c38;
+  font-size: 23px;
+  margin: 0;
+}
+
+.suggest-food-label {
+  color: #438653;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.suggest-food-back {
+  background: #e4eee2;
+  color: #245c38;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.suggest-food-card {
+  background: white;
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 35px;
+  border-radius: 12px;
+  border: 1px solid #e2e9df;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.suggest-food-heading h2 {
+  color: #245c38;
+  font-size: 25px;
+  margin: 0 0 10px;
+}
+
+.suggest-food-heading p {
+  color: #68776b;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.suggest-food-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.suggest-food-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggest-food-field label {
+  color: #344b39;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.suggest-food-field input,
+.suggest-food-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dce5d7;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.suggest-food-field input:focus,
+.suggest-food-field textarea:focus {
+  border-color: #438653;
+  box-shadow: 0 0 0 3px rgba(67, 134, 83, 0.1);
+}
+
+.suggest-food-field textarea {
+  resize: vertical;
+}
+
+.suggest-food-note {
+  color: #68776b;
+  background: #f5f7ef;
+  padding: 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.suggest-food-submit {
+  background: #32804a;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.suggest-food-submit:hover {
+  background: #245c38;
+}
+
+.suggest-food-error {
+  background: #fce8e8;
+  color: #b52a37;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.suggest-food-footer {
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid #dce5d7;
+  color: #7a857b;
+  font-size: 13px;
+}
+
+/* ==============================
+   FOOD SUGGESTION MANAGEMENT
+============================== */
+
+.suggestion-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.suggestion-summary div {
+  background: #f3f6ef;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.suggestion-summary strong {
+  font-size: 26px;
+  color: #315c42;
+}
+
+.suggestion-summary span {
+  font-size: 14px;
+  color: #666;
+}
+
+.suggestion-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.suggestion-status.pending {
+  background: #fff1d6;
+  color: #956000;
+}
+
+.suggestion-status.approved {
+  background: #dff2e4;
+  color: #25643a;
+}
+
+.suggestion-status.rejected {
+  background: #f9e0df;
+  color: #a52d27;
+}
+
+.food-search-form select {
+  padding: 11px 14px;
+  border: 1px solid #d5ded3;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 14px;
+}
+
+/* ==============================
+   FOOD DIARY HEADER
+============================== */
+
+.diary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+  padding: 25px 0;
+  border-bottom: 1px solid #dce5d7;
+}
+
+.diary-heading {
+  text-align: left;
+}
+
+.diary-heading .calculator-eyebrow {
+  color: #438653;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.diary-heading h1 {
+  color: #245c38;
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+.diary-heading>p:last-child {
+  color: #68776b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.diary-dashboard-link {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: #e5eee2;
+  color: #245c38;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.diary-dashboard-link:hover {
+  background-color: #d4e4d1;
+  color: #245c38;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 700px) {
+  .suggestion-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .calculator-page {
+    padding: 0 14px 25px;
+  }
+
+  .calculator-container {
+    width: 100%;
+  }
+
+  .calculator-heading h1 {
+    font-size: 28px;
+  }
+
+  .calculator-card,
+  .nutrition-results {
+    padding: 20px;
+  }
+
+  .nutrition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+  }
+
+  .dashboard-brand h1 {
+    font-size: 19px;
+  }
+
+  .dashboard-welcome {
+    padding: 25px;
+  }
+
+  .dashboard-welcome h2 {
+    font-size: 24px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .food-management-header,
+  .food-management-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .food-management-brand h1 {
+    font-size: 25px;
+  }
+
+  .food-management-content {
+    padding: 20px 15px;
+  }
+
+  .food-search-form {
+    flex-wrap: wrap;
+  }
+
+  .food-search-form input {
+    flex-basis: 100%;
+  }
+
+  .food-search-form button {
+    flex: 1;
+  }
+
+  .food-list-info {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .add-food-header,
+  .suggest-food-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .add-food-header h1 {
+    font-size: 25px;
+  }
+
+  .add-food-card {
+    padding: 22px 18px;
+  }
+
+  .add-food-nutrition-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-food-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .add-food-cancel,
+  .add-food-submit {
+    text-align: center;
+  }
 
   .edit-food-header,
   .delete-food-header {
@@ -1973,4 +1902,452 @@ body {
   .delete-food-submit {
     text-align: center;
   }
+
+  .suggest-food-card {
+    padding: 22px;
+  }
+
+  .diary-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .login-heading h1 {
+    font-size: 24px;
+  }
+}
+
+/* ==============================
+   NUTRITION CALCULATOR PAGE HEADER
+============================== */
+
+.nutrition-calculator-page .calculator-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  padding: 25px 0;
+  border-bottom: 1px solid #dce5d7;
+  margin-bottom: 35px;
+}
+
+.nutrition-calculator-page .calculator-heading>div {
+  flex: 1;
+  text-align: left;
+}
+
+.nutrition-calculator-page .calculator-heading h1 {
+  text-align: left;
+}
+
+.nutrition-calculator-page .calculator-heading>div>p:last-child {
+  color: #68776b;
+  font-size: 14px;
+  margin: 0;
+  text-align: left;
+}
+
+/* Back to Dashboard link */
+.nutrition-calculator-page .diary-dashboard-link {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: #e5eee2;
+  color: #245c38;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.nutrition-calculator-page .diary-dashboard-link:hover {
+  background-color: #d4e4d1;
+}
+
+/* ==============================
+   NUTRITION CALCULATOR LEFT ALIGNMENT
+============================== */
+
+.nutrition-calculator-page .calculator-container {
+  width: 92%;
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.nutrition-calculator-page .calculator-card,
+.nutrition-calculator-page .nutrition-results {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.nutrition-calculator-page .calculator-card h2,
+.nutrition-calculator-page .calculator-description,
+.nutrition-calculator-page .calculator-form,
+.nutrition-calculator-page .calculator-field,
+.nutrition-calculator-page .calculator-field label {
+  text-align: left;
+}
+
+.nutrition-calculator-page .calculator-form {
+  justify-items: stretch;
+}
+
+.nutrition-calculator-page .calculator-field {
+  width: 100%;
+}
+
+.nutrition-calculator-page .calculator-button {
+  justify-self: start;
+}
+
+/* Results */
+.nutrition-calculator-page .results-heading,
+.nutrition-calculator-page .food-summary,
+.nutrition-calculator-page .nutrition-source {
+  text-align: left;
+}
+
+.nutrition-calculator-page .nutrition-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: stretch;
+  gap: 15px;
+}
+
+.nutrition-calculator-page .nutrient-card {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.nutrition-calculator-page .nutrient-card span,
+.nutrition-calculator-page .nutrient-card strong,
+.nutrition-calculator-page .nutrient-card small {
+  text-align: left;
+}
+
+/* Calculator responsive layout */
+@media (max-width: 650px) {
+  .nutrition-calculator-page .calculator-container {
+    width: 100%;
+  }
+
+  .nutrition-calculator-page .calculator-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nutrition-calculator-page .nutrition-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==============================
+   USER FOOD DIARY — LEFT ALIGNMENT
+============================== */
+
+.diary-page {
+  background-color: #f5f5eb;
+  min-height: 100vh;
+  padding: 0 20px 40px;
+  text-align: left;
+}
+
+.diary-page .calculator-container {
+  width: 92%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.diary-page .calculator-heading,
+.diary-page .calculator-heading *,
+.diary-page .calculator-card,
+.diary-page .calculator-card *,
+.diary-page .nutrition-results,
+.diary-page .nutrition-results *,
+.diary-page .diary-table,
+.diary-page .diary-table th,
+.diary-page .diary-table td {
+  text-align: left;
+}
+
+/* Header */
+.diary-page .calculator-heading.diary-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 0;
+  margin-bottom: 35px;
+  border-bottom: 1px solid #dce5d7;
+}
+
+.diary-page .diary-page-heading-content {
+  flex: 1;
+  text-align: left;
+}
+
+.diary-page .diary-page-heading-content h1 {
+  color: #245c38;
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+.diary-page .diary-page-heading-content>p:last-child {
+  color: #68776b;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Main boxes */
+.diary-page .calculator-card,
+.diary-page .nutrition-results {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 25px;
+}
+
+/* Nutrition cards */
+.diary-page .nutrient-card {
+  text-align: left;
+  align-items: flex-start;
+}
+
+/* Diary table */
+.diary-page .diary-table th,
+.diary-page .diary-table td {
+  text-align: left;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .diary-page {
+    padding: 25px 14px;
+  }
+
+  .diary-page .calculator-container {
+    width: 100%;
+  }
+
+  .diary-page .calculator-heading.diary-page-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==============================
+   EDIT FOOD PAGE
+============================== */
+
+.edit-food-page .edit-food-heading {
+  margin-bottom: 28px;
+}
+
+.edit-food-page .edit-food-heading h2 {
+  color: #245c38;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.edit-food-page .edit-food-heading p {
+  color: #68776b;
+  margin: 0;
+}
+
+.edit-food-form {
+  max-width: 850px;
+}
+
+.edit-food-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.edit-food-field label {
+  font-weight: 600;
+  color: #344b39;
+}
+
+.edit-food-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d5ded3;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  background: #fff;
+}
+
+.edit-food-field input:focus {
+  border-color: #32804a;
+  box-shadow: 0 0 0 3px rgba(50, 128, 74, 0.12);
+}
+
+.edit-food-divider {
+  border-top: 1px solid #e5eae2;
+  margin: 28px 0;
+}
+
+.edit-food-form h3 {
+  color: #245c38;
+  font-size: 18px;
+  margin: 0 0 20px;
+}
+
+.edit-food-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 22px;
+}
+
+.edit-food-error {
+  background: #f9e0df;
+  color: #a52d27;
+  border: 1px solid #efc5c2;
+  border-radius: 6px;
+  padding: 12px 15px;
+  margin-bottom: 22px;
+}
+
+.edit-food-actions {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.edit-food-cancel,
+.edit-food-submit {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.edit-food-cancel {
+  background: #edf1e9;
+  color: #315c42;
+  border: 1px solid #d5ded3;
+}
+
+.edit-food-cancel:hover {
+  background: #e2e9df;
+}
+
+.edit-food-submit {
+  background: #32804a;
+  color: white;
+  border: none;
+}
+
+.edit-food-submit:hover {
+  background: #245c38;
+}
+
+@media (max-width: 650px) {
+  .edit-food-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-food-actions {
+    flex-wrap: wrap;
+  }
+
+  .edit-food-cancel,
+  .edit-food-submit {
+    text-align: center;
+  }
+}
+
+/* ==============================
+   SUGGESTION REVIEW PAGE
+============================== */
+
+.suggestion-review-details {
+  max-width: 850px;
+  background: #f8faf6;
+  border: 1px solid #e1e8dd;
+  border-radius: 8px;
+  padding: 25px 30px;
+  margin-top: 25px;
+}
+
+.suggestion-review-details p {
+  color: #405344;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+  padding: 15px 0;
+  border-bottom: 1px solid #e5eae2;
+  overflow-wrap: anywhere;
+}
+
+.suggestion-review-details p:last-child {
+  border-bottom: none;
+}
+
+.suggestion-review-details strong {
+  display: inline-block;
+  min-width: 135px;
+  color: #245c38;
+  font-weight: 600;
+}
+
+.suggestion-review-details p:nth-child(3) {
+  line-height: 1.8;
+}
+
+.suggestion-review-details p:nth-child(3) strong {
+  margin-bottom: 8px;
+}
+
+.edit-food-actions {
+  margin-top: 25px;
+}
+
+.edit-food-actions .food-delete-link {
+  padding: 12px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a[href="nutrition_goals.php"] {
+  color: #1f5e35;
+  text-decoration: none;
+}
+
+a[href="nutrition_goals.php"]:hover {
+  text-decoration: underline;
+}
+
+.dashboard-card.nutrition-goals-card,
+.dashboard-card.nutrition-goals-card:hover,
+.dashboard-card.nutrition-goals-card:focus {
+  text-decoration: none !important;
 }

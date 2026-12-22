@@ -69,7 +69,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         exit;
     }
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -82,18 +81,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="calculator-page">
+<body class="diary-page">
 
 <?php display_notification(8000); ?>
 
 <main class="calculator-container">
 
-    <section class="calculator-heading">
-        <p class="calculator-eyebrow">NEPALESE FOOD NUTRITION TRACKER</p>
-        <h1>Daily Nutrition Goals</h1>
-        <p>Set your personal daily nutrition targets.</p>
+    <!-- Page Header -->
+    <section class="calculator-heading diary-page-heading">
+
+        <div class="diary-page-heading-content">
+            <p class="calculator-eyebrow">NEPALESE FOOD NUTRITION TRACKER</p>
+            <h1>Daily Nutrition Goals</h1>
+            <p>Set your personal daily nutrition targets.</p>
+        </div>
+
+        <a href="dashboard.php" class="diary-dashboard-link">
+    ← Back to Dashboard
+</a>
+
     </section>
 
+    <!-- Nutrition Goals Form -->
     <section class="calculator-card">
 
         <h2>Set Your Goals</h2>
@@ -104,6 +113,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <div class="calculator-description">
             <strong>Where are your goals saved?</strong>
+
             <p>
                 Your nutrition goals are saved securely in your account.
                 You can view your daily progress in the Food Diary, where
@@ -184,11 +194,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         </form>
 
-    </section>
+        <p>
+    <a href="food_diary.php" class="diary-dashboard-link">
+        View My Food Diary →
+    </a>
+</p>
 
-    <p style="text-align:center;">
-        <a href="food_diary.php">View My Food Diary</a>
-    </p>
+    </section>
 
 </main>
 

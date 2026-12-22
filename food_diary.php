@@ -26,7 +26,9 @@ $foods = $stmt->fetchAll(PDO::FETCH_ASSOC);
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $food_id = filter_input(INPUT_POST, "food_id", FILTER_VALIDATE_INT);
-    $serving_id = $_POST["serving_id"] ?? "";
+    $serving_id = $_POST["serving_id"] ?? "0";
+    $manual_grams_input = trim($_POST["manual_grams"] ?? "");
+
     $total_grams = null;
 
     // Verify selected food exists
@@ -40,71 +42,69 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $food_exists = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if (!$food_id || !$food_exists) {
+
         $error = "Please select a valid food.";
-    } else {
 
-        // Custom serving selected
-        if ($serving_id === "custom") {
+    } elseif ($manual_grams_input !== "") {
 
-            $manual_grams = filter_input(
-                INPUT_POST,
-                "manual_grams",
-                FILTER_VALIDATE_FLOAT
-            );
+        // Use manually entered grams
+        if (!is_numeric($manual_grams_input) || (float)$manual_grams_input <= 0) {
 
-            if (
-                $manual_grams === false ||
-                $manual_grams === null ||
-                $manual_grams <= 0
-            ) {
-                $error = "Please enter a valid serving size in grams.";
-            } else {
-                $total_grams = $manual_grams;
-            }
+            $error = "Please enter a valid serving size in grams.";
 
         } else {
 
-            // Existing database serving selected
-            $serving_id = filter_var(
-                $serving_id,
-                FILTER_VALIDATE_INT
-            );
+            $total_grams = (float)$manual_grams_input;
 
-            $quantity = filter_input(
-                INPUT_POST,
-                "quantity",
-                FILTER_VALIDATE_FLOAT
-            );
+        }
 
-            if (
-                !$serving_id ||
-                $quantity === false ||
-                $quantity === null ||
-                $quantity <= 0
-            ) {
-                $error = "Please select a serving size and valid quantity.";
+    } else {
+
+        // Use selected serving and quantity
+        $serving_id = filter_var(
+            $serving_id,
+            FILTER_VALIDATE_INT
+        );
+
+        $quantity = filter_input(
+            INPUT_POST,
+            "quantity",
+            FILTER_VALIDATE_FLOAT
+        );
+
+        if (
+            !$serving_id ||
+            $quantity === false ||
+            $quantity === null ||
+            $quantity <= 0
+        ) {
+
+            $error = "Please enter grams or select a serving size and valid quantity.";
+
+        } else {
+
+            $stmt = $pdo->prepare("
+                SELECT serving_grams
+                FROM food_servings
+                WHERE id = :serving_id
+                AND food_id = :food_id
+            ");
+
+            $stmt->execute([
+                "serving_id" => $serving_id,
+                "food_id" => $food_id
+            ]);
+
+            $serving = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$serving) {
+
+                $error = "Invalid food or serving selection.";
+
             } else {
 
-                // Verify serving belongs to selected food
-                $stmt = $pdo->prepare("
-                    SELECT serving_grams
-                    FROM food_servings
-                    WHERE id = :serving_id
-                    AND food_id = :food_id
-                ");
+                $total_grams = $serving["serving_grams"] * $quantity;
 
-                $stmt->execute([
-                    "serving_id" => $serving_id,
-                    "food_id" => $food_id
-                ]);
-
-                $serving = $stmt->fetch(PDO::FETCH_ASSOC);
-
-                if (!$serving) {
-                    $error = "Invalid food or serving selection.";
-                } else {
-                    $total_grams = $serving["serving_grams"] * $quantity;
-                }
             }
         }
     }
@@ -178,7 +178,7 @@ $stmt->execute(["user_id" => $user_id]);
 $daily_totals = $stmt->fetch(PDO::FETCH_ASSOC);
 
 
-// Fetch the logged-in user's nutrition goals
+// Fetch nutrition goals
 $stmt = $pdo->prepare("
     SELECT
         calories_goal,
@@ -227,7 +227,7 @@ if ($nutrition_goals) {
 }
 
 
-// This week's nutrition totals (Monday to Sunday)
+// This week's nutrition totals
 $stmt = $pdo->prepare("
     SELECT
         COALESCE(SUM(foods.calories * food_logs.quantity / 100), 0) AS total_calories,
@@ -273,17 +273,33 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="calculator-page">
+<body class="calculator-page nutrition-calculator-page diary-page">
 
 <?php display_notification(); ?>
 
 <main class="calculator-container">
 
-    <section class="calculator-heading">
-        <p class="calculator-eyebrow">NEPALESE FOOD NUTRITION TRACKER</p>
-        <h1>My Food Diary</h1>
-        <p>Keep track of the food you eat and your daily nutrition.</p>
+    <!-- Food Diary Header -->
+    <section class="calculator-heading diary-page-heading">
+
+        <div class="diary-page-heading-content">
+            <p class="calculator-eyebrow">
+                NEPALESE FOOD NUTRITION TRACKER
+            </p>
+
+            <h1>My Food Diary</h1>
+
+            <p>
+                Keep track of the food you eat and your daily nutrition.
+            </p>
+        </div>
+
+        <a href="dashboard.php" class="diary-dashboard-link">
+            ← Back to Dashboard
+        </a>
+
     </section>
+
 
     <!-- Add Food -->
     <section class="calculator-card">
@@ -308,10 +324,7 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
                     required
                 >
 
-                <div
-                    id="food_results"
-                    class="food-search-results"
-                ></div>
+                <div id="food_results" class="food-search-results"></div>
 
                 <input
                     type="hidden"
@@ -329,22 +342,17 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
                 <select
                     name="serving_id"
                     id="serving_id"
-                    required
                     disabled
                 >
-                    <option value="">-- Select Food First --</option>
+                    <option value="0" selected>-- Select Serving --</option>
                 </select>
 
             </div>
 
-            <div
-                class="calculator-field"
-                id="manual_serving_field"
-                hidden
-            >
+            <div class="calculator-field" id="manual_serving_field">
 
                 <label for="manual_grams">
-                    Enter Custom Amount (grams)
+                    Enter Amount (grams)
                 </label>
 
                 <input
@@ -363,10 +371,7 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
 
             </div>
 
-            <div
-                class="calculator-field"
-                id="quantity_field"
-            >
+            <div class="calculator-field" id="quantity_field">
 
                 <label for="quantity">Number of Servings</label>
 
@@ -377,7 +382,7 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
                     min="0.1"
                     step="0.1"
                     value="0"
-                    required
+                    disabled
                 >
 
             </div>
@@ -404,33 +409,25 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <div class="nutrient-card calories-card">
                 <span>Calories</span>
-                <strong>
-                    <?php echo number_format((float)$daily_totals["total_calories"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$daily_totals["total_calories"], 2); ?></strong>
                 <small>kcal</small>
             </div>
 
             <div class="nutrient-card">
                 <span>Protein</span>
-                <strong>
-                    <?php echo number_format((float)$daily_totals["total_protein"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$daily_totals["total_protein"], 2); ?></strong>
                 <small>grams</small>
             </div>
 
             <div class="nutrient-card">
                 <span>Carbohydrates</span>
-                <strong>
-                    <?php echo number_format((float)$daily_totals["total_carbohydrates"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$daily_totals["total_carbohydrates"], 2); ?></strong>
                 <small>grams</small>
             </div>
 
             <div class="nutrient-card">
                 <span>Fat</span>
-                <strong>
-                    <?php echo number_format((float)$daily_totals["total_fat"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$daily_totals["total_fat"], 2); ?></strong>
                 <small>grams</small>
             </div>
 
@@ -455,8 +452,11 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
                 <?php foreach ($nutrition_progress as $item): ?>
 
                     <?php
-                        $percentage = ($item["consumed"] / $item["goal"]) * 100;
-                        $bar_percentage = min($percentage, 100);
+                        $percentage = $item["goal"] > 0
+                            ? ($item["consumed"] / $item["goal"]) * 100
+                            : 0;
+
+                        $bar_percentage = max(0, min($percentage, 100));
                     ?>
 
                     <div class="goal-progress-item">
@@ -482,7 +482,7 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
                             aria-label="<?php echo htmlspecialchars($item["label"]); ?> goal progress"
                             aria-valuemin="0"
                             aria-valuemax="100"
-                            aria-valuenow="<?php echo min($percentage, 100); ?>"
+                            aria-valuenow="<?php echo max(0, min($percentage, 100)); ?>"
                         >
 
                             <div
@@ -527,33 +527,25 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <div class="nutrient-card calories-card">
                 <span>Calories</span>
-                <strong>
-                    <?php echo number_format((float)$weekly_totals["total_calories"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$weekly_totals["total_calories"], 2); ?></strong>
                 <small>kcal</small>
             </div>
 
             <div class="nutrient-card">
                 <span>Protein</span>
-                <strong>
-                    <?php echo number_format((float)$weekly_totals["total_protein"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$weekly_totals["total_protein"], 2); ?></strong>
                 <small>grams</small>
             </div>
 
             <div class="nutrient-card">
                 <span>Carbohydrates</span>
-                <strong>
-                    <?php echo number_format((float)$weekly_totals["total_carbohydrates"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$weekly_totals["total_carbohydrates"], 2); ?></strong>
                 <small>grams</small>
             </div>
 
             <div class="nutrient-card">
                 <span>Fat</span>
-                <strong>
-                    <?php echo number_format((float)$weekly_totals["total_fat"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$weekly_totals["total_fat"], 2); ?></strong>
                 <small>grams</small>
             </div>
 
@@ -575,33 +567,25 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <div class="nutrient-card calories-card">
                 <span>Calories</span>
-                <strong>
-                    <?php echo number_format((float)$monthly_totals["total_calories"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$monthly_totals["total_calories"], 2); ?></strong>
                 <small>kcal</small>
             </div>
 
             <div class="nutrient-card">
                 <span>Protein</span>
-                <strong>
-                    <?php echo number_format((float)$monthly_totals["total_protein"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$monthly_totals["total_protein"], 2); ?></strong>
                 <small>grams</small>
             </div>
 
             <div class="nutrient-card">
                 <span>Carbohydrates</span>
-                <strong>
-                    <?php echo number_format((float)$monthly_totals["total_carbohydrates"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$monthly_totals["total_carbohydrates"], 2); ?></strong>
                 <small>grams</small>
             </div>
 
             <div class="nutrient-card">
                 <span>Fat</span>
-                <strong>
-                    <?php echo number_format((float)$monthly_totals["total_fat"], 2); ?>
-                </strong>
+                <strong><?php echo number_format((float)$monthly_totals["total_fat"], 2); ?></strong>
                 <small>grams</small>
             </div>
 
@@ -639,13 +623,9 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
 
                             <tr>
 
-                                <td>
-                                    <?php echo htmlspecialchars($entry["food_name"]); ?>
-                                </td>
+                                <td><?php echo htmlspecialchars($entry["food_name"]); ?></td>
 
-                                <td>
-                                    <?php echo number_format((float)$entry["quantity"], 2); ?>
-                                </td>
+                                <td><?php echo number_format((float)$entry["quantity"], 2); ?></td>
 
                                 <td>
                                     <?php echo $entry["total_calories"] !== null
@@ -671,9 +651,7 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
                                         : "N/A"; ?>
                                 </td>
 
-                                <td>
-                                    <?php echo htmlspecialchars($entry["consumed_at"]); ?>
-                                </td>
+                                <td><?php echo htmlspecialchars($entry["consumed_at"]); ?></td>
 
                             </tr>
 
@@ -693,27 +671,24 @@ $monthly_totals = $stmt->fetch(PDO::FETCH_ASSOC);
 
     </section>
 
-    <p style="text-align:center;">
-        <a href="dashboard.php">Back to Dashboard</a>
-    </p>
-
 </main>
 
 
 <script>
 
 // Food data from database
-const foods = <?php echo json_encode($foods); ?>;
+const foods = <?php
+    echo json_encode(
+        $foods,
+        JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
+    );
+?>;
 
 const foodSearch = document.getElementById("food_search");
 const foodResults = document.getElementById("food_results");
 const foodSelect = document.getElementById("food_id");
 const servingSelect = document.getElementById("serving_id");
-
-const manualServingField = document.getElementById("manual_serving_field");
 const manualGrams = document.getElementById("manual_grams");
-
-const quantityField = document.getElementById("quantity_field");
 const quantityInput = document.getElementById("quantity");
 
 
@@ -721,17 +696,15 @@ const quantityInput = document.getElementById("quantity");
 function resetServingInputs() {
 
     servingSelect.innerHTML =
-        '<option value="">-- Select Food First --</option>';
+        '<option value="0" selected>-- Select Serving --</option>';
 
     servingSelect.disabled = true;
 
-    manualServingField.hidden = true;
-    manualGrams.disabled = true;
-    manualGrams.required = false;
     manualGrams.value = "";
+    manualGrams.disabled = true;
 
-    quantityField.hidden = false;
-    quantityInput.required = true;
+    quantityInput.value = "0";
+    quantityInput.disabled = true;
 }
 
 
@@ -768,6 +741,10 @@ foodSearch.addEventListener("input", function () {
 
             foodResults.innerHTML = "";
 
+            // Enable inputs after selecting food
+            manualGrams.disabled = false;
+            quantityInput.disabled = false;
+
             loadServings(food.id);
 
         });
@@ -776,8 +753,25 @@ foodSearch.addEventListener("input", function () {
 
     });
 
+    // Show suggestion option when no matching food is found
     if (matchingFoods.length === 0) {
-        foodResults.textContent = "No food found.";
+
+        const message = document.createElement("p");
+        message.className = "food-no-results";
+        message.textContent = "No food found.";
+
+        foodResults.appendChild(message);
+
+        const suggestionLink = document.createElement("a");
+
+        suggestionLink.className = "suggest-food-link";
+        suggestionLink.textContent = "Suggest This Food";
+
+        suggestionLink.href =
+            "suggest_food.php?food_name=" +
+            encodeURIComponent(this.value.trim());
+
+        foodResults.appendChild(suggestionLink);
     }
 
 });
@@ -787,7 +781,7 @@ foodSearch.addEventListener("input", function () {
 async function loadServings(foodId) {
 
     servingSelect.innerHTML =
-        '<option value="">Loading servings...</option>';
+        '<option value="0" selected>-- Select Serving --</option>';
 
     servingSelect.disabled = true;
 
@@ -814,12 +808,12 @@ async function loadServings(foodId) {
             responseText.replace(/^\uFEFF/, "").trim()
         );
 
-        servingSelect.innerHTML =
-            '<option value="">-- Select Serving --</option>';
-
         if (!Array.isArray(servings)) {
             throw new Error("Invalid serving data received.");
         }
+
+        servingSelect.innerHTML =
+            '<option value="0" selected>-- Select Serving --</option>';
 
         servings.forEach(function(serving) {
 
@@ -835,14 +829,6 @@ async function loadServings(foodId) {
 
         });
 
-        // Add custom serving option
-        const customOption = document.createElement("option");
-
-        customOption.value = "custom";
-        customOption.textContent = "Custom Amount (grams)";
-
-        servingSelect.appendChild(customOption);
-
         servingSelect.disabled = false;
 
     } catch (error) {
@@ -850,39 +836,11 @@ async function loadServings(foodId) {
         console.error("Serving loading error:", error);
 
         servingSelect.innerHTML =
-            '<option value="">Could not load servings</option>';
+            '<option value="0" selected>-- Select Serving --</option>';
 
     }
 
 }
-
-
-// Handle serving selection
-servingSelect.addEventListener("change", function () {
-
-    if (this.value === "custom") {
-
-        manualServingField.hidden = false;
-        manualGrams.disabled = false;
-        manualGrams.required = true;
-
-        quantityField.hidden = true;
-        quantityInput.required = false;
-
-        manualGrams.focus();
-
-    } else {
-
-        manualServingField.hidden = true;
-        manualGrams.disabled = true;
-        manualGrams.required = false;
-        manualGrams.value = "";
-
-        quantityField.hidden = false;
-        quantityInput.required = true;
-    }
-
-});
 
 </script>
 

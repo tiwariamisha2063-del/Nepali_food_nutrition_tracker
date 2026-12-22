@@ -1,4 +1,3 @@
-
 <?php
 require_once "includes/db.php";
 
@@ -12,7 +11,7 @@ if (!$food_id) {
 }
 
 $stmt = $pdo->prepare("
-    SELECT id, serving_name, serving_grams
+    SELECT id, serving_name, serving_grams, is_default
     FROM food_servings
     WHERE food_id = ?
     ORDER BY is_default DESC, serving_grams ASC

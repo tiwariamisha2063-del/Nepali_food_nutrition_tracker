@@ -26,8 +26,7 @@ $totalGrams = 0;
 
 $selectedCategory = $_GET['category'] ?? '';
 
-// Get quantity values
-$quantity = isset($_GET['quantity']) ? (float) $_GET['quantity'] : 1;
+$quantity = isset($_GET['quantity']) ? (float) $_GET['quantity'] : 0;
 
 $customGrams = (
     isset($_GET['custom_grams']) &&
@@ -64,7 +63,8 @@ if ($selectedFood) {
 if (
     $selectedFood &&
     isset($_GET['serving']) &&
-    $_GET['serving'] !== ''
+    $_GET['serving'] !== '' &&
+    $_GET['serving'] !== '0'
 ) {
     $servingId = (int) $_GET['serving'];
 
@@ -110,15 +110,23 @@ if (
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="calculator-page">
+<body class="calculator-page nutrition-calculator-page">
 
 <main class="calculator-container">
 
     <!-- Page Heading -->
-    <section class="calculator-heading">
-        <p class="calculator-eyebrow">NEPALESE FOOD NUTRITION TRACKER</p>
-        <h1>Nutrition Calculator</h1>
-        <p>Calculate the nutritional value of your everyday meals.</p>
+    <section class="calculator-heading diary-page-heading">
+
+        <div class="diary-page-heading-content">
+            <p class="calculator-eyebrow">NEPALESE FOOD NUTRITION TRACKER</p>
+            <h1>Nutrition Calculator</h1>
+            <p>Calculate the nutritional value of your everyday meals.</p>
+        </div>
+
+        <a href="dashboard.php" class="diary-dashboard-link">
+            ← Back to Dashboard
+        </a>
+
     </section>
 
     <!-- Calculator Form -->
@@ -185,7 +193,9 @@ if (
                     <label for="serving">Choose Serving Size</label>
 
                     <select id="serving" name="serving">
-                        <option value="">-- Select serving size --</option>
+                        <option value="0" <?php echo !$selectedServing ? 'selected' : ''; ?>>
+                            -- Select serving size --
+                        </option>
 
                         <?php foreach ($servings as $serving): ?>
                             <option
@@ -200,23 +210,9 @@ if (
                     </select>
                 </div>
 
-                <!-- Number of Servings -->
-                <div class="calculator-field">
-                    <label for="quantity">Number of Servings</label>
-
-                    <input
-                        type="number"
-                        id="quantity"
-                        name="quantity"
-                        min="0.1"
-                        step="0.1"
-                        value="<?php echo htmlspecialchars((string) $quantity); ?>"
-                    >
-                </div>
-
                 <!-- Custom Quantity -->
                 <div class="calculator-field">
-                    <label for="custom_grams">Or Enter Custom Quantity (grams)</label>
+                    <label for="custom_grams">Custom Entry (grams)</label>
 
                     <input
                         type="number"
@@ -233,6 +229,20 @@ if (
                     <small>
                         Enter your food quantity directly in grams instead of choosing a serving.
                     </small>
+                </div>
+
+                <!-- Number of Servings -->
+                <div class="calculator-field">
+                    <label for="quantity">Number of Servings</label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        min="0.1"
+                        step="0.1"
+                        value="<?php echo htmlspecialchars((string) $quantity); ?>"
+                    >
                 </div>
 
                 <button type="submit" class="calculator-button">
@@ -397,10 +407,26 @@ function filterFoods() {
     });
 
     if (matchingFoods.length === 0) {
+
         const message = document.createElement('p');
         message.className = 'food-no-results';
         message.textContent = 'No matching food found.';
         resultsContainer.appendChild(message);
+
+        if (searchValue !== '') {
+
+            const suggestionLink = document.createElement('a');
+
+            suggestionLink.className = 'suggest-food-link';
+            suggestionLink.textContent = 'Suggest This Food';
+
+            suggestionLink.href =
+                'suggest_food.php?food_name=' +
+                encodeURIComponent(foodSearch.value.trim());
+
+            resultsContainer.appendChild(suggestionLink);
+        }
+
         return;
     }
 
@@ -430,17 +456,11 @@ function filterFoods() {
     });
 }
 
-// Search as the user types
 foodSearch.addEventListener('input', filterFoods);
-
-// Filter by category
 categoryFilter.addEventListener('change', filterFoods);
 
-// Show category results when the page loads
 filterFoods();
 
-// Remove GET parameters from the address bar after displaying results.
-// This ensures that refreshing the page opens a fresh calculator.
 if (window.location.search !== '') {
     window.history.replaceState(
         {},

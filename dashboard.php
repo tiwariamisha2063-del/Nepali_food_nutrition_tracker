@@ -1,4 +1,4 @@
-
+```php
 <?php
 session_start();
 
@@ -52,7 +52,7 @@ $user_role = $_SESSION["user_role"] ?? "user";
 
                     <p>
                         <?php if ($user_role === "admin"): ?>
-                            Manage food information and explore the nutrition tracking system.
+                            Manage food information, review suggestions, and explore the nutrition tracking system.
                         <?php else: ?>
                             Track your daily nutrition and build healthier eating habits.
                         <?php endif; ?>
@@ -81,11 +81,11 @@ $user_role = $_SESSION["user_role"] ?? "user";
                             <span class="dashboard-card-link">Manage Foods →</span>
                         </a>
 
-                        <a href="food_diary.php" class="dashboard-card">
-                            <div class="dashboard-card-icon">📖</div>
-                            <h3>Food Diary</h3>
-                            <p>View the food diary and nutrition tracking page.</p>
-                            <span class="dashboard-card-link">View Diary →</span>
+                        <a href="admin_suggestions.php" class="dashboard-card">
+                            <div class="dashboard-card-icon">📋</div>
+                            <h3>Food Suggestions</h3>
+                            <p>Review, approve, or reject food suggestions submitted by users.</p>
+                            <span class="dashboard-card-link">Review Suggestions →</span>
                         </a>
 
                     <?php else: ?>
@@ -104,7 +104,7 @@ $user_role = $_SESSION["user_role"] ?? "user";
                             <span class="dashboard-card-link">Open Food Diary →</span>
                         </a>
 
-                        <a href="nutrition_goals.php" class="dashboard-card">
+                        <a href="nutrition_goals.php" class="dashboard-card nutrition-goals-card">
                             <div class="dashboard-card-icon">🎯</div>
                             <h3>Nutrition Goals</h3>
                             <p>Set your daily calorie and nutrient targets.</p>
